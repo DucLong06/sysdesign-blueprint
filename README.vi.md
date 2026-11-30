@@ -203,7 +203,7 @@ Kết quả của bản 0.1.0, quét ngày 2026-11-30 tại commit `3edb6be` (th
 | Công cụ | Version | Kết quả | Finding |
 |---|---|---|---|
 | SkillSpector (`--no-llm`) | 2.13.7 | risk score 46, severity MEDIUM, recommendation CAUTION | 7: CRITICAL 0, HIGH 0, MEDIUM 7, LOW 0 (0 bị suppress) |
-| skill-scan | không có cờ version; sha256 của script `fdcabc78b869…` | quét 11 file, 0 file có finding | 0 |
+| skill-scan | không có cờ version; sha256 của script `fdcabc78b869…` | quét 11 file text, 0 file có finding (41 icon PNG không phải text nên bị bỏ qua) | 0 |
 
 Bảy finding của SkillSpector, đều mức MEDIUM và đều được giữ nguyên:
 
@@ -212,7 +212,7 @@ Bảy finding của SkillSpector, đều mức MEDIUM và đều được giữ 
 | LP3 least privilege | `SKILL.md:1` | Đúng: frontmatter không khai báo permission hay allowed tools. Các script cần shell, Chromium cài sẵn trên máy và, với MP4/GIF, ffmpeg. |
 | TM3 unsafe default | `scripts/capture_mp4.py:81`, `scripts/make_timelapse.py:96` | Báo nhầm. Tham số bị đánh dấu là `sandbox=not a.no_sandbox`: sandbox của Chromium mặc định bật, `--no-sandbox` chỉ dùng khi người dùng tự truyền vào (từ commit `a13c49a`). |
 | AST4 subprocess | `scripts/capture_mp4.py:82-84`, `scripts/make_timelapse.py:98-100` | Gọi `ffmpeg` bằng danh sách tham số, không có `shell=True`. File chạy được tìm trên máy hoặc do người dùng chỉ định (`--ffmpeg` / `FFMPEG`). |
-| TT2 data flow | `scripts/capture_mp4.py:82-84` | Cùng lời gọi trên: giá trị từ dòng lệnh (đường dẫn file cục bộ và số) đi vào danh sách tham số đó, không qua shell. |
+| TT2 data flow | `scripts/capture_mp4.py:82-84` | Cùng lời gọi trên. Luồng bị đánh dấu là biến môi trường `FFMPEG` quyết định file nào được chạy. Đây là chủ ý: nhờ nó bạn trỏ script tới ffmpeg của mình, nên biến đó ghi gì thì script chạy cái đó. Không có gì đi qua shell. |
 | AST4 subprocess | `scripts/render_png.py:37-40` | Chụp màn hình bằng headless Chrome, danh sách tham số, không qua shell, timeout 120 giây. |
 
 Cả hai lần quét đều là kiểm tra tĩnh, không thay cho việc bạn tự đọc skill trước khi cài: `SKILL.md`, phần references và các script đủ ngắn để đọc hết trong một lần.

@@ -203,7 +203,7 @@ Results for 0.1.0, scanned on 2026-11-30 at commit `3edb6be` (folder `skills/sys
 | Tool | Version | Result | Findings |
 |---|---|---|---|
 | SkillSpector (`--no-llm`) | 2.13.7 | risk score 46, severity MEDIUM, recommendation CAUTION | 7: CRITICAL 0, HIGH 0, MEDIUM 7, LOW 0 (0 suppressed) |
-| skill-scan | no version flag; script sha256 `fdcabc78b869…` | 11 files scanned, 0 with findings | 0 |
+| skill-scan | no version flag; script sha256 `fdcabc78b869…` | 11 text files scanned, 0 with findings (the 41 PNG icons are not text and are skipped) | 0 |
 
 The seven SkillSpector findings, all MEDIUM and all left as they are:
 
@@ -212,7 +212,7 @@ The seven SkillSpector findings, all MEDIUM and all left as they are:
 | LP3 least privilege | `SKILL.md:1` | Correct: the frontmatter declares no permissions or allowed tools. The scripts need a shell, a local Chromium and, for MP4/GIF, ffmpeg. |
 | TM3 unsafe default | `scripts/capture_mp4.py:81`, `scripts/make_timelapse.py:96` | False positive. The flagged argument is `sandbox=not a.no_sandbox`: the Chromium sandbox is on by default and `--no-sandbox` is opt-in (since commit `a13c49a`). |
 | AST4 subprocess | `scripts/capture_mp4.py:82-84`, `scripts/make_timelapse.py:98-100` | `ffmpeg` run with an argument list, no `shell=True`. The binary is found locally or set by the user (`--ffmpeg` / `FFMPEG`). |
-| TT2 data flow | `scripts/capture_mp4.py:82-84` | The same call: command-line values (local file paths and numbers) go into that argument list, never through a shell. |
+| TT2 data flow | `scripts/capture_mp4.py:82-84` | The same call. The flagged flow is the `FFMPEG` environment variable choosing which binary runs. That is intended: it is how you point the script at your own ffmpeg, so the script runs whatever that variable names. Nothing passes through a shell. |
 | AST4 subprocess | `scripts/render_png.py:37-40` | Headless Chrome screenshot, argument list, no shell, 120 s timeout. |
 
 Both scans are static checks. They do not replace reading the skill yourself before you install it: `SKILL.md`, the references and the scripts are short enough to read in one sitting.
