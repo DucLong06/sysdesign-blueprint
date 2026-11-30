@@ -1,0 +1,32 @@
+{
+  "name": "sysdesign-blueprint",
+  "version": "0.1.0",
+  "description": "Agent skill that draws system-design blueprints (architecture overviews, data flows, delivery pipelines, roadmaps) as clean editorial figures for a README.",
+  "keywords": [
+    "agent-skill",
+    "agent-skills",
+    "skill",
+    "claude-code",
+    "codex",
+    "opencode",
+    "system-design",
+    "architecture-diagram",
+    "diagram"
+  ],
+  "license": "MIT",
+  "author": "DucLong06 (https://github.com/DucLong06)",
+  "homepage": "https://github.com/DucLong06/sysdesign-blueprint#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DucLong06/sysdesign-blueprint.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DucLong06/sysdesign-blueprint/issues"
+  },
+  "files": [
+    "skills",
+    "README.md",
+    "README.vi.md",
+    "LICENSE"
+  ]
+}
