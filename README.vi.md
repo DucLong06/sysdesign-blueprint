@@ -189,7 +189,33 @@ Ngữ pháp hình ảnh (nền giấy và mực, nét mảnh, đường đi vuô
 
 ## Phát hành
 
-Tag `v*` dựng file zip release kèm checksum; publish lên npm là tuỳ chọn, mặc định tắt. Mỗi release đều được quét bằng [SkillSpector](https://github.com/NVIDIA/SkillSpector) trước khi gắn tag. Các bước: [docs/RELEASING.md](docs/RELEASING.md). Thay đổi: [CHANGELOG.md](CHANGELOG.md).
+Tag `v*` dựng file zip release kèm checksum; publish lên npm là tuỳ chọn, mặc định tắt. Mỗi release đều được quét trước khi gắn tag (xem [Quét bảo mật](#quét-bảo-mật)). Các bước: [docs/RELEASING.md](docs/RELEASING.md). Thay đổi: [CHANGELOG.md](CHANGELOG.md).
+
+## Quét bảo mật
+
+Mỗi bản release đều được quét bằng hai công cụ trước khi gắn tag, và bảng dưới đây được cập nhật mỗi lần:
+
+- [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector), chế độ tĩnh: `skillspector scan skills/sysdesign-blueprint --no-llm --format json`
+- `skill-scan`, script audit riêng của tác giả: Unicode ẩn (zero-width, bidi, tag character), chữ ngoại ngữ lạ, dấu hiệu prompt injection và exfiltration. Script này không public.
+
+Kết quả của bản 0.1.0, quét ngày 2026-11-30 tại commit `3edb6be` (thư mục `skills/sysdesign-blueprint`):
+
+| Công cụ | Version | Kết quả | Finding |
+|---|---|---|---|
+| SkillSpector (`--no-llm`) | 2.13.7 | risk score 46, severity MEDIUM, recommendation CAUTION | 7: CRITICAL 0, HIGH 0, MEDIUM 7, LOW 0 (0 bị suppress) |
+| skill-scan | không có cờ version; sha256 của script `fdcabc78b869…` | quét 11 file, 0 file có finding | 0 |
+
+Bảy finding của SkillSpector, đều mức MEDIUM và đều được giữ nguyên:
+
+| Rule | Vị trí | Vì sao giữ nguyên |
+|---|---|---|
+| LP3 least privilege | `SKILL.md:1` | Đúng: frontmatter không khai báo permission hay allowed tools. Các script cần shell, Chromium cài sẵn trên máy và, với MP4/GIF, ffmpeg. |
+| TM3 unsafe default | `scripts/capture_mp4.py:81`, `scripts/make_timelapse.py:96` | Báo nhầm. Tham số bị đánh dấu là `sandbox=not a.no_sandbox`: sandbox của Chromium mặc định bật, `--no-sandbox` chỉ dùng khi người dùng tự truyền vào (từ commit `a13c49a`). |
+| AST4 subprocess | `scripts/capture_mp4.py:82-84`, `scripts/make_timelapse.py:98-100` | Gọi `ffmpeg` bằng danh sách tham số, không có `shell=True`. File chạy được tìm trên máy hoặc do người dùng chỉ định (`--ffmpeg` / `FFMPEG`). |
+| TT2 data flow | `scripts/capture_mp4.py:82-84` | Cùng lời gọi trên: giá trị từ dòng lệnh (đường dẫn file cục bộ và số) đi vào danh sách tham số đó, không qua shell. |
+| AST4 subprocess | `scripts/render_png.py:37-40` | Chụp màn hình bằng headless Chrome, danh sách tham số, không qua shell, timeout 120 giây. |
+
+Cả hai lần quét đều là kiểm tra tĩnh, không thay cho việc bạn tự đọc skill trước khi cài: `SKILL.md`, phần references và các script đủ ngắn để đọc hết trong một lần.
 
 ## Giấy phép
 
