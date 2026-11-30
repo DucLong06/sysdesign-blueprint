@@ -1,6 +1,8 @@
 # Icons
 
-41 tool logos, 192 x 192 PNG. Use the file name without `.png` as the `icon` of a node.
+41 logo files, 192 x 192 PNG (MLflow and Iceberg come in two variants). Use the file name
+without `.png` as the `icon` of a node. The exception is `iceberg_wide`, a 552 x 136
+wordmark: `blueprint.py` draws every logo square, so do not use it as a node icon.
 `blueprint.py` removes the near-white background around each logo when it embeds it.
 
 | icon | tool |
