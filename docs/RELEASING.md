@@ -21,12 +21,14 @@ bump that lands through a PR, followed by a tag. The tag drives
    skillspector scan skills/sysdesign-blueprint --no-llm --format json > /tmp/skillspector.json
    ```
    Read every HIGH or CRITICAL SkillSpector finding before going on. Keep the report out of the repository.
-5. **Required:** run both scanners on the release commit and update the Security scan tables in `README.md` and `README.vi.md` (version, commit, score/severity/recommendation, findings per level, and a line for every remaining finding):
+5. **Required:** once `skills/sysdesign-blueprint` is final and committed, run the second scanner on it as well, then update the Security scan tables in `README.md` and `README.vi.md` from both reports (version, commit scanned, score/severity/recommendation, findings per level, and a line for every remaining finding):
    ```bash
-   skillspector scan skills/sysdesign-blueprint --no-llm --format json > /tmp/skillspector.json
    skill-scan skills/sysdesign-blueprint
    ```
-   Do not tag while either README still shows an older version or commit.
+   The commit to record is the one you scanned; the README edit lands after it, so it can never be the release commit itself. Do not tag while either README shows an older version, or if this prints anything:
+   ```bash
+   git diff --stat <commit in the README> HEAD -- skills/sysdesign-blueprint
+   ```
 6. Commit (`chore(release): 0.2.0`), push the branch, open a PR, wait for CI, merge.
 
 ### 2. Tag
@@ -77,6 +79,6 @@ set `NPM_PUBLISH` to anything other than `true`.
 
 `main` được bảo vệ (chỉ nhận PR, lịch sử tuyến tính), nên phát hành gồm hai bước: tăng version qua một PR, rồi gắn tag. Tag sẽ chạy workflow `release.yml`.
 
-1. **Chuẩn bị trên nhánh riêng:** version chỉ nằm trong `package.json` (`npm version X.Y.Z --no-git-tag-version`); thêm mục mới vào `CHANGELOG.md`; chạy unit test, `skills-ref validate`, `npm pack --dry-run` (phải có `skills/sysdesign-blueprint/SKILL.md`) và `skillspector scan ... --no-llm`, đọc kỹ mọi finding HIGH/CRITICAL, không commit report. **Bắt buộc:** chạy cả `skillspector scan ... --no-llm` và `skill-scan skills/sysdesign-blueprint` trên commit release, cập nhật bảng Quét bảo mật trong cả `README.md` và `README.vi.md` (version, commit, score/severity/recommendation, số finding theo mức, giải thích từng finding còn lại); README còn ghi version hay commit cũ thì chưa được gắn tag. Commit `chore(release): X.Y.Z`, mở PR, chờ CI xanh rồi merge.
+1. **Chuẩn bị trên nhánh riêng:** version chỉ nằm trong `package.json` (`npm version X.Y.Z --no-git-tag-version`); thêm mục mới vào `CHANGELOG.md`; chạy unit test, `skills-ref validate`, `npm pack --dry-run` (phải có `skills/sysdesign-blueprint/SKILL.md`) và `skillspector scan ... --no-llm`, đọc kỹ mọi finding HIGH/CRITICAL, không commit report. **Bắt buộc:** khi `skills/sysdesign-blueprint` đã chốt và đã commit, chạy thêm `skill-scan skills/sysdesign-blueprint`, rồi cập nhật bảng Quét bảo mật trong cả `README.md` và `README.vi.md` theo hai report (version, commit đã quét, score/severity/recommendation, số finding theo mức, giải thích từng finding còn lại). Commit ghi vào README là commit đã quét; phần sửa README nằm sau nó nên không thể là chính commit release. Chưa được gắn tag nếu README còn ghi version cũ, hoặc nếu `git diff --stat <commit trong README> HEAD -- skills/sysdesign-blueprint` in ra bất cứ gì. Commit `chore(release): X.Y.Z`, mở PR, chờ CI xanh rồi merge.
 2. **Gắn tag** trên `main`: `git tag -a vX.Y.Z -m "vX.Y.Z" && git push origin vX.Y.Z`. Workflow kiểm version khớp tag, validate skill, đóng zip `sysdesign-blueprint-vX.Y.Z.zip` kèm `SHA256SUMS`, tạo GitHub Release có release notes tự sinh. Hỏng bước nào thì sửa qua PR, xoá tag và gắn lại.
 3. **npm:** gói chưa được publish. Lần đầu làm tay: tạo tài khoản npmjs.com, bật 2FA, `npm login`, `npm pack --dry-run` để soát danh sách file, rồi `npm publish --access public`. Sau đó cấu hình Trusted Publisher trên npmjs.com (GitHub Actions, user `DucLong06`, repo `sysdesign-blueprint`, workflow `release.yml`) và đặt repository variable `NPM_PUBLISH=true` trên GitHub. Từ đó mỗi tag `v*` sẽ tự `npm publish --provenance --access public` qua OIDC, không cần lưu token. Muốn tạm dừng thì đổi `NPM_PUBLISH` khác `true`.
