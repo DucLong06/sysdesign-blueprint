@@ -14,9 +14,9 @@ It runs on any agent that reads the open [`SKILL.md` format](https://agentskills
 
 ## Demo: a face-detection MLOps platform, end to end
 
-Every figure below was drawn by an agent following this skill, for the open-source project [**face-detection-ml-system**](https://github.com/DucLong06/face-detection-ml-system). That project is a local-first MLOps stack (single-node k3s, lakehouse, GPU training, KServe canary, drift-triggered retraining) built around a YOLO face detector.
+Every figure below was drawn by an agent following this skill, for the public project [**face-detection-ml-system**](https://github.com/DucLong06/face-detection-ml-system). They show that project's v3 plan: a local-first MLOps stack (single-node k3s, lakehouse, GPU training, KServe canary, drift-triggered retraining) built around a YOLO face detector.
 
-The input was a written plan plus a few rounds of plain-language feedback from the project owner. The output is five figures that now serve as the project's README design. Figures 1 and 4 can be rebuilt from the specs in [`examples/face-detect-mlops/specs`](examples/face-detect-mlops/specs) with the skill's own generator; the animation above is made from figure 1 by `make_timelapse.py`.
+The input was a written plan plus a few rounds of plain-language feedback from the project owner. The output is five figures, the design set for that plan. Figures 1 and 4 can be rebuilt from the specs in [`examples/face-detect-mlops/specs`](examples/face-detect-mlops/specs) with the skill's own generator; the animation above is made from figure 1 by `make_timelapse.py`.
 
 ### 1. System overview: people, roles and the closed loop
 

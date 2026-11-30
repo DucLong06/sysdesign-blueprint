@@ -12,11 +12,11 @@ Skill chạy trên mọi agent đọc được [định dạng `SKILL.md`](https
 
 ---
 
-## Demo: nền tảng MLOps nhận diện khuôn mặt, từ đầu đến cuối
+## Demo: nền tảng MLOps phát hiện khuôn mặt, từ đầu đến cuối
 
-Mọi hình dưới đây đều do agent vẽ theo skill này, cho dự án mã nguồn mở [**face-detection-ml-system**](https://github.com/DucLong06/face-detection-ml-system). Đó là một MLOps stack chạy local-first (k3s một node, lakehouse, train trên GPU, KServe canary, retrain khi phát hiện drift) xoay quanh một face detector YOLO.
+Mọi hình dưới đây đều do agent vẽ theo skill này, cho dự án công khai [**face-detection-ml-system**](https://github.com/DucLong06/face-detection-ml-system). Các hình mô tả plan v3 của dự án đó: một MLOps stack chạy local-first (k3s một node, lakehouse, train trên GPU, KServe canary, retrain khi phát hiện drift) xoay quanh một face detector YOLO.
 
-Đầu vào là bản kế hoạch viết tay cộng vài vòng góp ý bằng lời thường của chủ dự án. Đầu ra là năm hình, nay là thiết kế chính thức trong README của dự án. Hình 1 và 4 dựng lại được từ các spec trong [`examples/face-detect-mlops/specs`](examples/face-detect-mlops/specs) bằng chính generator của skill; ảnh động phía trên được `make_timelapse.py` làm từ hình 1.
+Đầu vào là một bản kế hoạch viết sẵn cộng vài vòng góp ý bằng lời thường của chủ dự án. Đầu ra là năm hình, bộ thiết kế cho plan đó. Hình 1 và 4 dựng lại được từ các spec trong [`examples/face-detect-mlops/specs`](examples/face-detect-mlops/specs) bằng chính generator của skill; ảnh động phía trên được `make_timelapse.py` làm từ hình 1.
 
 ### 1. System overview: con người, role và vòng khép kín
 
@@ -48,7 +48,7 @@ Một trục dọc: `OPEN PR` → `RUN CI` → `SCAN IMAGE` → `PUSH IF CLEAN` 
 
 Mỗi phase là một icon. Mỗi mũi tên ghi thứ phase đó bàn giao (`CLUSTER UP`, `GOLD READY`, `MODEL SIGNED`, `LOOP CLOSED`), các bài tập tuỳ chọn treo bên dưới trên mũi tên nét đứt `OPT IN`. Hình cố ý **không ghi số ngày**, vì nó là thiết kế lâu dài chứ không phải lịch làm việc.
 
-### Prompt đứng sau
+### Prompt đằng sau bộ hình
 
 Agent bắt đầu từ bản kế hoạch dự án và kiểu yêu cầu như sau (diễn đạt lại từ các vòng góp ý thật):
 
@@ -58,7 +58,7 @@ Skill biến những góp ý kiểu này thành luật cứng và áp cho mọi 
 
 ---
 
-## Skill mã hoá những gì
+## Skill đúc kết những gì
 
 **Luật style** (kiểm trước mỗi lần render):
 
