@@ -1,0 +1,1017 @@
+{
+ "layout": "canvas",
+ "slug": "system-overview",
+ "title": "Who does what: people, roles and the closed loop",
+ "kicker": "Architecture · Face Detection ML System",
+ "description": "System overview of the face detection MLOps platform: engineers deliver through CI and pull GitOps, a data engineer feeds the medallion lakehouse, a data scientist launches training, clients call the canary-served model, drift alerts trigger Argo Workflows to retrain, and an ML engineer approves the promote; Keycloak roles gate each entry.",
+ "width": 1600,
+ "height": 1232,
+ "frames": [
+  {
+   "x": 296,
+   "y": 120,
+   "w": 1272,
+   "h": 920,
+   "label": "SINGLE-NODE K3S CLUSTER · ISTIO AMBIENT: MTLS BETWEEN EVERY POD"
+  }
+ ],
+ "lanes": [
+  {
+   "x": 32,
+   "y": 136,
+   "w": 240,
+   "h": 548,
+   "label": "DELIVERY · CI/CD"
+  },
+  {
+   "x": 312,
+   "y": 136,
+   "w": 320,
+   "h": 548,
+   "label": "DATA · LAKEHOUSE (T1)"
+  },
+  {
+   "x": 648,
+   "y": 136,
+   "w": 280,
+   "h": 548,
+   "label": "TRAIN (T2 · GPU)"
+  },
+  {
+   "x": 944,
+   "y": 136,
+   "w": 280,
+   "h": 548,
+   "label": "SERVING (T3 · CPU)"
+  },
+  {
+   "x": 1256,
+   "y": 136,
+   "w": 296,
+   "h": 548,
+   "label": "OBSERVE + DRIFT LOOP (T4)",
+   "focal": true
+  }
+ ],
+ "bars": [
+  {
+   "x": 312,
+   "y": 732,
+   "w": 944,
+   "h": 64
+  }
+ ],
+ "lines": [
+  {
+   "d": "M 320,106 H 1552",
+   "style": "boundary"
+  },
+  {
+   "d": "M 580,94 V 106",
+   "style": "boundary"
+  },
+  {
+   "d": "M 456,818 V 812 H 1400 V 818"
+  },
+  {
+   "d": "M 336,588 V 582 H 608 V 588"
+  }
+ ],
+ "personas": [
+  {
+   "x": 132,
+   "y": 24,
+   "name": "Engineers",
+   "role": "GitHub PR",
+   "chip": "muted"
+  },
+  {
+   "x": 412,
+   "y": 24,
+   "name": "Data engineer",
+   "role": "data-engineer"
+  },
+  {
+   "x": 748,
+   "y": 24,
+   "name": "Data scientist",
+   "role": "data-scientist"
+  },
+  {
+   "x": 1076,
+   "y": 24,
+   "name": "API client",
+   "role": "user"
+  },
+  {
+   "x": 1240,
+   "y": 24,
+   "name": "ML engineer",
+   "role": "ml-engineer"
+  },
+  {
+   "x": 1474,
+   "y": 24,
+   "name": "Data analyst",
+   "role": "data-analyst"
+  },
+  {
+   "x": 84,
+   "y": 884,
+   "name": "Admin",
+   "role": "admin"
+  }
+ ],
+ "nodes": [
+  {
+   "x": 580,
+   "y": 24,
+   "icon": "keycloak",
+   "name": "Keycloak",
+   "caption": "SSO · issues roles"
+  },
+  {
+   "x": 132,
+   "y": 176,
+   "icon": "github",
+   "name": "GitHub",
+   "caption": "monorepo"
+  },
+  {
+   "x": 132,
+   "y": 280,
+   "icon": "githubactions",
+   "name": "GitHub Actions",
+   "caption": "build + test"
+  },
+  {
+   "x": 132,
+   "y": 384,
+   "icon": "grype",
+   "name": "Grype",
+   "caption": "fails on critical CVE"
+  },
+  {
+   "x": 132,
+   "y": 488,
+   "icon": "github",
+   "name": "GHCR",
+   "caption": "image + SBOM"
+  },
+  {
+   "x": 132,
+   "y": 592,
+   "icon": "cosign",
+   "name": "cosign",
+   "caption": "keyless signature"
+  },
+  {
+   "x": 212,
+   "y": 884,
+   "icon": "tailscale",
+   "name": "Tailscale",
+   "caption": "admin VPN"
+  },
+  {
+   "x": 132,
+   "y": 980,
+   "icon": "server",
+   "name": "VPS",
+   "caption": "restic backup"
+  },
+  {
+   "x": 412,
+   "y": 176,
+   "icon": "file",
+   "name": "WIDER FACE",
+   "caption": "batch dataset"
+  },
+  {
+   "x": 412,
+   "y": 280,
+   "icon": "bucket",
+   "name": "Bronze",
+   "caption": "S3 raw",
+   "tint": "#8c6d3f"
+  },
+  {
+   "x": 412,
+   "y": 384,
+   "icon": "bucket",
+   "name": "Silver",
+   "caption": "S3 refined",
+   "tint": "soft"
+  },
+  {
+   "x": 412,
+   "y": 488,
+   "icon": "bucket",
+   "name": "Gold",
+   "caption": "Iceberg tables",
+   "tint": "#b8860b"
+  },
+  {
+   "x": 352,
+   "y": 590,
+   "icon": "lakefs",
+   "name": "lakeFS",
+   "caption": "versions data",
+   "small": true
+  },
+  {
+   "x": 432,
+   "y": 590,
+   "icon": "seaweedfs",
+   "name": "SeaweedFS",
+   "caption": "S3 objects",
+   "small": true
+  },
+  {
+   "x": 512,
+   "y": 590,
+   "icon": "lakekeeper",
+   "name": "Lakekeeper",
+   "caption": "Iceberg catalog",
+   "small": true
+  },
+  {
+   "x": 592,
+   "y": 590,
+   "icon": "cnpg",
+   "name": "CloudNativePG",
+   "caption": "SQL backends",
+   "small": true
+  },
+  {
+   "x": 748,
+   "y": 176,
+   "icon": "pytorch",
+   "name": "PyTorch",
+   "caption": "GPU train job"
+  },
+  {
+   "x": 868,
+   "y": 176,
+   "icon": "optuna",
+   "name": "Optuna",
+   "caption": "HPO"
+  },
+  {
+   "x": 748,
+   "y": 300,
+   "icon": "onnx",
+   "name": "ONNX export",
+   "caption": "+ cosign sign"
+  },
+  {
+   "x": 748,
+   "y": 424,
+   "icon": "mlflow",
+   "name": "MLflow 3",
+   "caption": "registry · aliases"
+  },
+  {
+   "x": 700,
+   "y": 560,
+   "icon": "nvidia",
+   "name": "Remote GPU",
+   "caption": "manual lane"
+  },
+  {
+   "x": 796,
+   "y": 560,
+   "icon": "colab",
+   "name": "Colab Pro",
+   "caption": "manual burst"
+  },
+  {
+   "x": 1076,
+   "y": 176,
+   "icon": "istio",
+   "name": "Gateway + HTTPRoute",
+   "caption": "weighted 95/5"
+  },
+  {
+   "x": 1000,
+   "y": 320,
+   "icon": "kserve",
+   "name": "candidate IS",
+   "caption": "@challenger 5%"
+  },
+  {
+   "x": 1152,
+   "y": 320,
+   "icon": "kserve",
+   "name": "stable IS",
+   "caption": "@champion 95%"
+  },
+  {
+   "x": 1076,
+   "y": 440,
+   "icon": "kserve",
+   "name": "KServe Standard",
+   "caption": "reconciles both IS"
+  },
+  {
+   "x": 1076,
+   "y": 580,
+   "icon": "certmanager",
+   "name": "cert-manager",
+   "caption": "TLS issuer"
+  },
+  {
+   "x": 1330,
+   "y": 320,
+   "icon": "evidently",
+   "name": "Evidently",
+   "caption": "current vs Gold ref"
+  },
+  {
+   "x": 1474,
+   "y": 320,
+   "icon": "grafana",
+   "name": "Grafana",
+   "caption": "dashboards"
+  },
+  {
+   "x": 1330,
+   "y": 430,
+   "icon": "prometheus",
+   "name": "Pushgateway",
+   "caption": "drift_score"
+  },
+  {
+   "x": 1330,
+   "y": 540,
+   "icon": "prometheus",
+   "name": "Prometheus",
+   "caption": "rule FaceDriftHigh"
+  },
+  {
+   "x": 1474,
+   "y": 540,
+   "icon": "prometheus",
+   "name": "Alertmanager",
+   "caption": "routes the alert"
+  },
+  {
+   "x": 372,
+   "y": 884,
+   "icon": "argocd",
+   "name": "Argo CD",
+   "caption": "pull GitOps"
+  },
+  {
+   "x": 532,
+   "y": 884,
+   "icon": "kyverno",
+   "name": "Kyverno CEL",
+   "caption": "admission policy"
+  },
+  {
+   "x": 692,
+   "y": 884,
+   "icon": "sealedsecrets",
+   "name": "sealed-secrets",
+   "caption": "git secrets"
+  },
+  {
+   "x": 880,
+   "y": 900,
+   "icon": "opentelemetry",
+   "name": "OTel Collector",
+   "caption": "telemetry entry"
+  },
+  {
+   "x": 1060,
+   "y": 852,
+   "icon": "loki",
+   "name": "Loki",
+   "caption": "logs"
+  },
+  {
+   "x": 1060,
+   "y": 950,
+   "icon": "jaeger",
+   "name": "Jaeger v2",
+   "caption": "traces"
+  }
+ ],
+ "edges": [
+  {
+   "d": "M 132,98 V 170"
+  },
+  {
+   "d": "M 412,98 V 170"
+  },
+  {
+   "d": "M 748,98 V 170"
+  },
+  {
+   "d": "M 1076,98 V 170"
+  },
+  {
+   "d": "M 1240,98 V 732"
+  },
+  {
+   "d": "M 1474,98 V 314"
+  },
+  {
+   "d": "M 110,902 H 186"
+  },
+  {
+   "d": "M 238,902 H 346"
+  },
+  {
+   "d": "M 132,246 V 274"
+  },
+  {
+   "d": "M 132,350 V 378"
+  },
+  {
+   "d": "M 132,454 V 482"
+  },
+  {
+   "d": "M 132,558 V 586"
+  },
+  {
+   "d": "M 158,506 H 296",
+   "kind": "support"
+  },
+  {
+   "d": "M 106,194 H 32 Q 24,194 24,202 V 812 Q 24,820 32,820 H 364 Q 372,820 372,828 V 878",
+   "kind": "support"
+  },
+  {
+   "d": "M 398,902 H 506"
+  },
+  {
+   "d": "M 532,878 V 814"
+  },
+  {
+   "d": "M 692,878 V 814",
+   "kind": "support"
+  },
+  {
+   "d": "M 296,998 H 158",
+   "kind": "support"
+  },
+  {
+   "d": "M 412,246 V 274",
+   "kind": "data"
+  },
+  {
+   "d": "M 412,350 V 378",
+   "kind": "data"
+  },
+  {
+   "d": "M 412,454 V 482",
+   "kind": "data"
+  },
+  {
+   "d": "M 412,560 V 580",
+   "kind": "data"
+  },
+  {
+   "d": "M 438,506 H 632 Q 640,506 640,498 V 202 Q 640,194 648,194 H 722",
+   "kind": "data"
+  },
+  {
+   "d": "M 842,194 H 774",
+   "kind": "support"
+  },
+  {
+   "d": "M 748,246 V 294"
+  },
+  {
+   "d": "M 748,370 V 418"
+  },
+  {
+   "d": "M 700,554 V 528 Q 700,520 708,520 H 728 Q 736,520 736,512 V 496",
+   "kind": "support"
+  },
+  {
+   "d": "M 796,554 V 528 Q 796,520 788,520 H 768 Q 760,520 760,512 V 496",
+   "kind": "support"
+  },
+  {
+   "d": "M 774,442 H 928 Q 936,442 936,434 V 346 Q 936,338 944,338 H 974"
+  },
+  {
+   "d": "M 1060,246 V 272 Q 1060,280 1052,280 H 1008 Q 1000,280 1000,288 V 314"
+  },
+  {
+   "d": "M 1092,246 V 272 Q 1092,280 1100,280 H 1144 Q 1152,280 1152,288 V 314"
+  },
+  {
+   "d": "M 1060,434 V 412 Q 1060,404 1052,404 H 1008 Q 1000,404 1000,396 V 392",
+   "kind": "support"
+  },
+  {
+   "d": "M 1092,434 V 412 Q 1092,404 1100,404 H 1144 Q 1152,404 1152,396 V 392",
+   "kind": "support"
+  },
+  {
+   "d": "M 1076,574 V 512",
+   "kind": "support"
+  },
+  {
+   "d": "M 1178,338 H 1232 a 8,8 0 0,1 16,0 H 1304",
+   "kind": "loop-dash"
+  },
+  {
+   "d": "M 1330,390 V 424",
+   "kind": "loop"
+  },
+  {
+   "d": "M 1330,500 V 534",
+   "kind": "loop"
+  },
+  {
+   "d": "M 1356,566 H 1448",
+   "kind": "loop"
+  },
+  {
+   "d": "M 1474,612 V 756 Q 1474,764 1466,764 H 1256",
+   "kind": "loop"
+  },
+  {
+   "d": "M 1356,548 H 1412 Q 1420,548 1420,540 V 346 Q 1420,338 1428,338 H 1448",
+   "kind": "support"
+  },
+  {
+   "d": "M 560,732 V 684",
+   "kind": "support"
+  },
+  {
+   "d": "M 880,732 V 684",
+   "kind": "support"
+  },
+  {
+   "d": "M 1180,732 V 684",
+   "kind": "support"
+  },
+  {
+   "d": "M 880,814 V 894"
+  },
+  {
+   "d": "M 906,910 H 968 Q 976,910 976,902 V 878 Q 976,870 984,870 H 1034"
+  },
+  {
+   "d": "M 906,926 H 968 Q 976,926 976,934 V 960 Q 976,968 984,968 H 1034"
+  },
+  {
+   "d": "M 1086,870 H 1520 Q 1528,870 1528,862 V 338 Q 1528,330 1520,330 H 1500",
+   "kind": "support"
+  },
+  {
+   "d": "M 1086,968 H 1536 Q 1544,968 1544,960 V 354 Q 1544,346 1536,346 H 1500",
+   "kind": "support"
+  }
+ ],
+ "labels": [
+  {
+   "x": 132,
+   "y": 150,
+   "text": "OPEN PR"
+  },
+  {
+   "x": 412,
+   "y": 150,
+   "text": "SCHEDULE INGEST"
+  },
+  {
+   "x": 748,
+   "y": 150,
+   "text": "LAUNCH TRAINING"
+  },
+  {
+   "x": 1076,
+   "y": 150,
+   "text": "POST IMAGE"
+  },
+  {
+   "x": 1474,
+   "y": 150,
+   "text": "VIEW DASHBOARDS",
+   "bg": "focal",
+   "side": "left"
+  },
+  {
+   "x": 1240,
+   "y": 708,
+   "text": "APPROVE PROMOTE",
+   "bg": "paper"
+  },
+  {
+   "x": 148,
+   "y": 902,
+   "text": "VPN LOGIN",
+   "orient": "h",
+   "bg": "paper"
+  },
+  {
+   "x": 292,
+   "y": 902,
+   "text": "ADMIN ACCESS",
+   "orient": "h",
+   "bg": "paper"
+  },
+  {
+   "x": 132,
+   "y": 260,
+   "text": "RUN CI"
+  },
+  {
+   "x": 132,
+   "y": 364,
+   "text": "SCAN IMAGE"
+  },
+  {
+   "x": 132,
+   "y": 468,
+   "text": "PUSH IF CLEAN"
+  },
+  {
+   "x": 132,
+   "y": 572,
+   "text": "SIGN DIGEST"
+  },
+  {
+   "x": 218,
+   "y": 506,
+   "text": "PULL IMAGES",
+   "orient": "h"
+  },
+  {
+   "x": 200,
+   "y": 820,
+   "text": "PULL MANIFESTS",
+   "orient": "h",
+   "bg": "paper"
+  },
+  {
+   "x": 452,
+   "y": 902,
+   "text": "APPLY MANIFESTS",
+   "orient": "h",
+   "bg": "paper"
+  },
+  {
+   "x": 532,
+   "y": 846,
+   "text": "ADMIT SIGNED ONLY",
+   "bg": "paper"
+  },
+  {
+   "x": 692,
+   "y": 846,
+   "text": "DECRYPT SECRETS",
+   "bg": "paper"
+  },
+  {
+   "x": 227,
+   "y": 998,
+   "text": "NIGHTLY BACKUP",
+   "orient": "h",
+   "bg": "paper"
+  },
+  {
+   "x": 412,
+   "y": 260,
+   "text": "INGEST BATCH",
+   "color": "link"
+  },
+  {
+   "x": 412,
+   "y": 364,
+   "text": "DUCKDB JOB · GX #1",
+   "color": "link"
+  },
+  {
+   "x": 412,
+   "y": 468,
+   "text": "DUCKDB JOB · GX #2",
+   "color": "link"
+  },
+  {
+   "x": 412,
+   "y": 570,
+   "text": "STORED + VERSIONED",
+   "color": "link"
+  },
+  {
+   "x": 535,
+   "y": 506,
+   "text": "TRAIN ON SNAPSHOT",
+   "orient": "h",
+   "color": "link"
+  },
+  {
+   "x": 808,
+   "y": 194,
+   "text": "TRIALS",
+   "orient": "h"
+  },
+  {
+   "x": 748,
+   "y": 270,
+   "text": "EVAL VS @CHAMPION"
+  },
+  {
+   "x": 748,
+   "y": 394,
+   "text": "REGISTER @CHALLENGER"
+  },
+  {
+   "x": 796,
+   "y": 536,
+   "text": "FILE HANDOFF"
+  },
+  {
+   "x": 851,
+   "y": 442,
+   "text": "DEPLOY @CHALLENGER",
+   "orient": "h"
+  },
+  {
+   "x": 1000,
+   "y": 300,
+   "text": "5%",
+   "side": "left"
+  },
+  {
+   "x": 1152,
+   "y": 300,
+   "text": "95%"
+  },
+  {
+   "x": 1076,
+   "y": 543,
+   "text": "WEBHOOK TLS CERTS"
+  },
+  {
+   "x": 1205,
+   "y": 338,
+   "text": "FEATURES",
+   "orient": "h",
+   "color": "accent"
+  },
+  {
+   "x": 1330,
+   "y": 407,
+   "text": "DRIFT SCORE",
+   "color": "accent",
+   "bg": "focal"
+  },
+  {
+   "x": 1330,
+   "y": 517,
+   "text": "SCRAPE",
+   "color": "accent",
+   "bg": "focal"
+  },
+  {
+   "x": 1402,
+   "y": 600,
+   "text": "FIRE 10M",
+   "orient": "h",
+   "color": "accent",
+   "bg": "focal"
+  },
+  {
+   "x": 1420,
+   "y": 440,
+   "text": "QUERY",
+   "bg": "focal"
+  },
+  {
+   "x": 1365,
+   "y": 764,
+   "text": "ALERT EVENT",
+   "orient": "h",
+   "color": "accent",
+   "bg": "paper"
+  },
+  {
+   "x": 560,
+   "y": 708,
+   "text": "CRON: INGEST + JOBS",
+   "bg": "paper",
+   "side": "left"
+  },
+  {
+   "x": 880,
+   "y": 708,
+   "text": "RUN TRAIN STEPS",
+   "bg": "paper",
+   "side": "left"
+  },
+  {
+   "x": 1180,
+   "y": 708,
+   "text": "SET CANARY WEIGHT",
+   "bg": "paper",
+   "side": "left"
+  },
+  {
+   "x": 880,
+   "y": 852,
+   "text": "LOGS + TRACES",
+   "bg": "paper"
+  },
+  {
+   "x": 1009,
+   "y": 870,
+   "text": "LOGS",
+   "orient": "h",
+   "bg": "paper"
+  },
+  {
+   "x": 1009,
+   "y": 968,
+   "text": "TRACES",
+   "orient": "h",
+   "bg": "paper"
+  },
+  {
+   "x": 1300,
+   "y": 870,
+   "text": "QUERY",
+   "orient": "h",
+   "bg": "paper"
+  },
+  {
+   "x": 1300,
+   "y": 968,
+   "text": "QUERY",
+   "orient": "h",
+   "bg": "paper"
+  },
+  {
+   "x": 1180,
+   "y": 832,
+   "text": "EVERY WORKLOAD IN THE CLUSTER",
+   "orient": "h",
+   "color": "soft",
+   "bg": "paper"
+  },
+  {
+   "x": 916,
+   "y": 126,
+   "text": "KEYCLOAK SSO · THE ROLE DECIDES WHAT OPENS",
+   "orient": "h",
+   "color": "accent",
+   "bg": "paper"
+  }
+ ],
+ "icons": [
+  {
+   "icon": "argo",
+   "x": 326,
+   "y": 750,
+   "size": 28
+  }
+ ],
+ "texts": [
+  {
+   "x": 364,
+   "y": 759,
+   "text": "Argo Workflows",
+   "size": 12,
+   "weight": 600
+  },
+  {
+   "x": 468,
+   "y": 759,
+   "text": "orchestrates every job: CronWorkflow data jobs · train and retrain · canary steps · suspend for the human gate",
+   "color": "muted",
+   "size": 8.5,
+   "font": "mono"
+  },
+  {
+   "x": 364,
+   "y": 777,
+   "text": "retrain: gpu-guard › snapshot (lakeFS commit + Iceberg) › train › eval gate › export ONNX › deploy 5% › analyze › approve › promote or roll back",
+   "color": "soft",
+   "size": 8.5,
+   "font": "mono"
+  }
+ ],
+ "flows": [
+  {
+   "color": "muted",
+   "speed": 70,
+   "edges": [
+    "M 132,98 V 170",
+    "M 132,246 V 274",
+    "M 132,350 V 378",
+    "M 132,454 V 482",
+    "M 132,558 V 586"
+   ]
+  },
+  {
+   "color": "link",
+   "speed": 90,
+   "edges": [
+    "M 412,98 V 170",
+    "M 412,246 V 274",
+    "M 412,350 V 378",
+    "M 412,454 V 482",
+    "M 438,506 H 632 Q 640,506 640,498 V 202 Q 640,194 648,194 H 722"
+   ]
+  },
+  {
+   "color": "muted",
+   "speed": 70,
+   "edges": [
+    "M 748,98 V 170",
+    "M 748,246 V 294",
+    "M 748,370 V 418",
+    "M 774,442 H 928 Q 936,442 936,434 V 346 Q 936,338 944,338 H 974"
+   ]
+  },
+  {
+   "color": "muted",
+   "speed": 70,
+   "edges": [
+    "M 1076,98 V 170",
+    "M 1060,246 V 272 Q 1060,280 1052,280 H 1008 Q 1000,280 1000,288 V 314",
+    "M 1092,246 V 272 Q 1092,280 1100,280 H 1144 Q 1152,280 1152,288 V 314"
+   ]
+  },
+  {
+   "color": "accent",
+   "speed": 50,
+   "edges": [
+    "M 1178,338 H 1232 Q 1240,338 1240,346 H 1304",
+    "M 1330,390 V 424",
+    "M 1330,500 V 534",
+    "M 1356,566 H 1448",
+    "M 1474,612 V 756 Q 1474,764 1466,764 H 1256"
+   ]
+  }
+ ],
+ "roles": {
+  "title": "KEYCLOAK ROLES · WHAT EACH ONE OPENS",
+  "x": 32,
+  "y": 1070,
+  "items": [
+   [
+    "user",
+    "inference API only",
+    "POST /detect through the gateway"
+   ],
+   [
+    "data-analyst",
+    "read Gold tables",
+    "Grafana dashboards"
+   ],
+   [
+    "data-engineer",
+    "ingest + medallion jobs",
+    "lakeFS versions, Iceberg catalog"
+   ],
+   [
+    "data-scientist",
+    "launch training, Optuna trials",
+    "MLflow runs, read Gold"
+   ],
+   [
+    "ml-engineer",
+    "KServe serving, Evidently, MLflow",
+    "approves promote or rollback"
+   ],
+   [
+    "admin",
+    "everything, only over Tailscale",
+    "Argo CD, Keycloak, policies"
+   ]
+  ]
+ },
+ "legend": {
+  "y": 1160,
+  "items": [
+   [
+    "main",
+    "Action or control flow"
+   ],
+   [
+    "data",
+    "Data flow"
+   ],
+   [
+    "loop",
+    "Drift loop"
+   ],
+   [
+    "support",
+    "Pull, query, trigger, file handoff"
+   ],
+   [
+    "boundary",
+    "Keycloak SSO boundary"
+   ]
+  ]
+ }
+}

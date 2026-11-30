@@ -1,0 +1,22 @@
+{
+  "layout": "spine",
+  "slug": "delivery-flow",
+  "title": "Push to production: a packet travels the pipeline",
+  "kicker": "Delivery flow · Face Detection ML System",
+  "description": "Delivery flow of the face detection MLOps platform: an engineer pushes code, GitHub Actions builds and tests, Grype scans the image, GHCR stores it, cosign signs the digest, Argo CD pulls the manifests and Kyverno admits only signed images into the k3s cluster.",
+  "width": 760,
+  "heading": "DELIVERY · FROM PUSH TO RUNNING WORKLOAD",
+  "nodes": [
+    {"icon": "user", "name": "Engineers", "caption": "push code"},
+    {"icon": "github", "name": "GitHub", "caption": "monorepo · PR merged", "label": "OPEN PR"},
+    {"icon": "githubactions", "name": "GitHub Actions", "caption": "build + test", "label": "RUN CI"},
+    {"icon": "grype", "name": "Grype", "caption": "image scan", "label": "SCAN IMAGE"},
+    {"icon": "github", "name": "GHCR", "caption": "image + SBOM", "label": "PUSH IF CLEAN"},
+    {"icon": "cosign", "name": "cosign", "caption": "keyless signature", "label": "SIGN DIGEST"},
+    {"icon": "argocd", "name": "Argo CD", "caption": "GitOps pull", "label": "PULL MANIFESTS"},
+    {"icon": "kyverno", "name": "Kyverno CEL", "caption": "admission policy", "label": "APPLY MANIFESTS"},
+    {"icon": "k3s", "name": "K3s workloads", "caption": "signed images only", "label": "ADMIT SIGNED ONLY"}
+  ],
+  "frame": {"from": 6, "label": "SINGLE-NODE K3S CLUSTER · ISTIO AMBIENT MTLS"},
+  "branches": [{"from": 4, "to": 8, "out": "PULL IMAGES", "back": "VERIFY SIGNATURE"}]
+}
