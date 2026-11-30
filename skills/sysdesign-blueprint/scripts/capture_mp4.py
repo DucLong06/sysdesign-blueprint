@@ -8,7 +8,7 @@ data-smil-offset="S"> starts its SMIL clock S seconds late (make_timelapse.py
 uses this so packets start after the build). Frames are joined with ffmpeg.
 
 usage: capture_mp4.py FIGURE.html [-o OUT.mp4] [--seconds 10] [--fps 12] [--scale 1]
-                      [--chrome PATH] [--ffmpeg PATH]
+                      [--chrome PATH] [--ffmpeg PATH] [--no-sandbox]
 """
 import argparse
 import os
@@ -41,7 +41,7 @@ def find_ffmpeg(explicit=None):
     return path
 
 
-def capture_frames(html_path, times, frame_dir, scale=1.0, chrome=None, workers=4):
+def capture_frames(html_path, times, frame_dir, scale=1.0, chrome=None, workers=4, sandbox=True):
     """Write frame_0000.png ... for each time in `times`; returns the frame paths."""
     html = html_path.read_text()
     chrome = find_chrome(chrome)
@@ -54,7 +54,7 @@ def capture_frames(html_path, times, frame_dir, scale=1.0, chrome=None, workers=
         page.write_text(html.replace("</body>", SEEK % t + "</body>", 1))
         try:
             png = frame_dir / f"frame_{i:04d}.png"
-            screenshot(chrome, page, png, w, h, scale)
+            screenshot(chrome, page, png, w, h, scale, sandbox)
             return png
         finally:
             page.unlink()
@@ -71,13 +71,14 @@ def main():
     ap.add_argument("--fps", type=int, default=12)
     ap.add_argument("--scale", type=float, default=1)
     ap.add_argument("--chrome")
+    ap.add_argument("--no-sandbox", action="store_true", help="only where Chromium's sandbox cannot start")
     ap.add_argument("--ffmpeg")
     a = ap.parse_args()
     out = a.out or a.html.with_suffix(".mp4")
     ffmpeg = find_ffmpeg(a.ffmpeg)
     n = int(a.seconds * a.fps)
     with tempfile.TemporaryDirectory() as tmp:
-        capture_frames(a.html, [i / a.fps for i in range(n)], pathlib.Path(tmp), a.scale, a.chrome)
+        capture_frames(a.html, [i / a.fps for i in range(n)], pathlib.Path(tmp), a.scale, a.chrome, sandbox=not a.no_sandbox)
         subprocess.run([ffmpeg, "-loglevel", "error", "-y", "-framerate", str(a.fps), "-i", f"{tmp}/frame_%04d.png",
                         "-vf", "crop=trunc(iw/2)*2:trunc(ih/2)*2", "-c:v", "libx264", "-pix_fmt", "yuv420p", str(out)],
                        check=True)

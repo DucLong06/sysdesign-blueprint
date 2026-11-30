@@ -6,7 +6,7 @@ themselves) -> action labels -> roles and legend -> the animated packets run.
 The GIF is made with ffmpeg palettegen/paletteuse.
 
 usage: make_timelapse.py FIGURE.html -o demo.gif [--build 9] [--run 5] [--fps 10]
-                         [--width 960] [--chrome PATH] [--ffmpeg PATH]
+                         [--width 960] [--chrome PATH] [--ffmpeg PATH] [--no-sandbox]
 """
 import argparse
 import pathlib
@@ -85,6 +85,7 @@ def main():
     ap.add_argument("--fps", type=int, default=10)
     ap.add_argument("--width", type=int, default=960)
     ap.add_argument("--chrome")
+    ap.add_argument("--no-sandbox", action="store_true", help="only where Chromium's sandbox cannot start")
     ap.add_argument("--ffmpeg")
     a = ap.parse_args()
     ffmpeg = find_ffmpeg(a.ffmpeg)
@@ -92,7 +93,7 @@ def main():
     page = a.html.with_name(a.html.stem + ".timelapse.html")
     page.write_text(timelapse_html(a.html.read_text(), a.build))
     with tempfile.TemporaryDirectory() as tmp:
-        capture_frames(page, [i / a.fps for i in range(n)], pathlib.Path(tmp), 1, a.chrome)
+        capture_frames(page, [i / a.fps for i in range(n)], pathlib.Path(tmp), 1, a.chrome, sandbox=not a.no_sandbox)
         scale = f"fps={a.fps},scale={a.width}:-1:flags=lanczos"
         subprocess.run([ffmpeg, "-loglevel", "error", "-y", "-framerate", str(a.fps), "-i", f"{tmp}/frame_%04d.png",
                         "-vf", f"{scale},split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle",
