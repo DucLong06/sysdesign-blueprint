@@ -1,0 +1,79 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  SKILLS_REF: git+https://github.com/agentskills/agentskills.git@69ef37e9424c0a7ea9dd2293b559e43ec8176379#subdirectory=skills-ref
+  DIAGRAM_DESIGN_SHA: 795eec47fd376e5dda0b9e056a49520060cd2f13
+
+jobs:
+  skill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install skills-ref (pinned) and Pillow
+        run: python -m pip install "$SKILLS_REF" pillow
+
+      - name: Validate the skill
+        run: skills-ref validate skills/sysdesign-blueprint
+
+      - name: Byte-compile scripts
+        run: python -m compileall -q skills/sysdesign-blueprint/scripts tests .github/scripts
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: README EN/VI parity and relative links
+        run: python .github/scripts/check_docs.py
+
+      - name: Check the example PNGs
+        run: python skills/sysdesign-blueprint/scripts/check_figure.py examples/face-detect-mlops/*.png
+
+      - name: Fetch diagram-design (pinned)
+        uses: actions/checkout@v5
+        with:
+          repository: cathrynlavery/diagram-design
+          ref: ${{ env.DIAGRAM_DESIGN_SHA }}
+          path: .deps/diagram-design
+          persist-credentials: false
+
+      - name: Rebuild the example specs and check the HTML
+        run: |
+          for spec in examples/face-detect-mlops/specs/*.json; do
+            python skills/sysdesign-blueprint/scripts/blueprint.py "$spec" \
+              --diagram-design .deps/diagram-design/skills/diagram-design --out out
+          done
+          python skills/sysdesign-blueprint/scripts/check_figure.py out/*.html --ban '\bRAG\b'
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+
+      - name: npm pack contains the skill
+        run: |
+          npm pack --dry-run --json > pack.json
+          node -e '
+            const files = require("./pack.json")[0].files.map(f => f.path);
+            console.log(files.length + " files");
+            for (const need of ["skills/sysdesign-blueprint/SKILL.md", "package.json", "LICENSE"]) {
+              if (!files.includes(need)) { console.error("missing " + need); process.exit(1); }
+            }
+            const stray = files.filter(f => !/^(skills\/|README(\.vi)?\.md$|LICENSE$|package\.json$)/.test(f) || /__pycache__/.test(f));
+            if (stray.length) { console.error("unexpected files: " + stray.join(", ")); process.exit(1); }
+          '
